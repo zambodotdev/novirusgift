@@ -13,6 +13,7 @@
     <meta name="theme-color" content="#a6ce39" />
     <meta name="application-name" content="NoVirus Gift" />
     <link rel="canonical" href="https://novirusgift.com/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://novirusgift.com/sitemap.xml" />
     <link rel="alternate" hreflang="x-default" href="https://novirusgift.com/" />
     <link rel="alternate" hreflang="en" href="https://novirusgift.com/" />
     <meta property="og:type" content="website" />
@@ -46,6 +47,28 @@
           "description": "Send a personal message hidden inside a nostalgic fake 2004 file download that crawls at 3 KB/s and fails at 99% before revealing the message."
         },
         {
+          "@type": "Organization",
+          "@id": "https://novirusgift.com/#org",
+          "name": "NoVirus Gift",
+          "url": "https://novirusgift.com/",
+          "logo": "https://novirusgift.com/og.jpg",
+          "description": "NoVirus Gift is a prank gift service that hides a personal message inside a fake 2004 LimeWire style download."
+        },
+        {
+          "@type": "Product",
+          "@id": "https://novirusgift.com/#product",
+          "name": "NoVirus Gift",
+          "url": "https://novirusgift.com/",
+          "image": "https://novirusgift.com/og.jpg",
+          "brand": { "@id": "https://novirusgift.com/#org" },
+          "description": "A prank gift that hides a personal message inside a fake 2004 LimeWire style download. The receiver watches the fake download crawl at 3 KB/s and fail at 99%, then the message is revealed. The receiver opens it free; the sender pays once with PayPal.",
+          "offers": [
+            { "@type": "Offer", "name": "Classic Gift, Basic Send", "price": "2.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "name": "Prank Mode", "price": "4.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "name": "Big Moment", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+          ]
+        },
+        {
           "@type": "WebApplication",
           "@id": "https://novirusgift.com/#app",
           "name": "NoVirus Gift",
@@ -71,11 +94,13 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Is it actually a virus?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no real file and nothing installs. It is a web page wearing a LimeWire costume: a simulated download that ends with your message." } },
-            { "@type": "Question", "name": "Why would anyone pay $2.99 for a progress bar?", "acceptedAnswer": { "@type": "Answer", "text": "Because a text gets a thumbs-up and dies. A file someone waited three minutes for, through a 99% fail and a phone-line incident, gets remembered, screen-recorded, and sent back. You are buying proof they cared, with a receipt." } },
-            { "@type": "Question", "name": "What does the receiver pay?", "acceptedAnswer": { "@type": "Answer", "text": "Nothing. Receiving and opening a NoVirus Gift is always free. The sender pays once with PayPal." } },
-            { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. Pay once with PayPal, get a link, text it. The receiver just opens it. Like 2004, minus the actual malware." } },
-            { "@type": "Question", "name": "Does it work in my country and on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is just a link and a web page, any country, any phone, any language for your message. If they can open a link, they can suffer through the download." } }
+            { "@type": "Question", "name": "What is NoVirus Gift?", "acceptedAnswer": { "@type": "Answer", "text": "NoVirus Gift is a prank gift that hides your personal message inside a fake 2004 LimeWire style download. You send a link, they watch it crawl and fail at 99%, and then your message appears with a receipt showing how long they waited." } },
+            { "@type": "Question", "name": "How does it work?", "acceptedAnswer": { "@type": "Answer", "text": "You write the message, pay once with PayPal, and copy the gift link the site creates. Text the link to your receiver. When they open it, the fake download plays, fails at 99%, and finishes on retry to reveal your message. The whole gift travels inside the link itself." } },
+            { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Classic costs $2.99, Prank Mode costs $4.99, and Big Moment costs $9.99. It is a one-time payment by the sender through PayPal, with no subscription and no account." } },
+            { "@type": "Question", "name": "Is it a real virus or a real download?", "acceptedAnswer": { "@type": "Answer", "text": "No. Nothing real downloads, nothing installs, and there is no virus. It is a web page that simulates a 2004 download for fun, and the only thing that actually arrives is your message." } },
+            { "@type": "Question", "name": "Does the receiver pay?", "acceptedAnswer": { "@type": "Answer", "text": "No. Opening and finishing a NoVirus Gift is always free for the receiver. Only the sender pays, once." } },
+            { "@type": "Question", "name": "How long does the download take?", "acceptedAnswer": { "@type": "Answer", "text": "About half a minute for a Classic gift, from first click to the reveal. The download crawls, freezes at 73% when mom picks up the phone, fails at 99%, and completes on retry. Big Moment mode stretches the wait on purpose, and a free Turbo button can cut it short." } },
+            { "@type": "Question", "name": "What do I need to send one?", "acceptedAnswer": { "@type": "Answer", "text": "You need a message to hide and a PayPal payment, nothing else. There is no account to create and no app to install, for you or for the receiver. If you can send a text with a link, you can send a NoVirus Gift." } }
           ]
         }
       ]
@@ -85,7 +110,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.75rem; }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body { margin: 0; }
@@ -163,6 +188,7 @@
       @media (prefers-color-scheme: dark) { .hero h1 .hl { color: var(--lime-bright); } }
       .hero p.lede { max-width: 56ch; margin: 0 auto; font-size: 1.13rem; color: var(--ink-soft); }
       .hero p.lede strong { color: var(--ink); }
+      .hero p.facts { max-width: 62ch; margin: 24px auto 0; font-size: .98rem; line-height: 1.6; color: var(--ink-soft); }
       .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
 
       .btn {
@@ -446,7 +472,7 @@
       .link-box.show { display: block; }
       .link-box .lbl { font-weight: 700; font-size: .9rem; margin-bottom: 8px; display: block; }
       .link-row { display: flex; gap: 9px; flex-wrap: wrap; }
-      .link-row input { flex: 1 1 220px; font-family: "IBM Plex Mono", monospace; font-size: .8rem; }
+      .link-row input { flex: 1 1 220px; font-family: "IBM Plex Mono", monospace; font-size: 1rem; }
       .copied { font-size: .82rem; color: var(--lime-deep); font-weight: 700; margin-top: 8px; display: none; }
       @media (prefers-color-scheme: dark) { .copied { color: var(--lime-bright); } }
       .copied.show { display: block; }
@@ -458,6 +484,7 @@
       .wall-card h3 { font-family: "Silkscreen", monospace; color: var(--lime-bright); font-size: 1rem; margin: 0 0 14px; line-height: 1.35; }
       .wall-card ul { list-style: none; margin: 0; padding: 0; font-family: "IBM Plex Mono", monospace; font-size: .84rem; color: #b9d977; }
       .wall-card li { padding: 8px 0; border-bottom: 1px dashed #33401a; display: flex; justify-content: space-between; gap: 12px; }
+      .wall-card li span:first-child { word-break: break-all; min-width: 0; }
       .wall-card li:last-child { border-bottom: none; }
       .wall-card li span:last-child { color: #71854a; white-space: nowrap; }
 
@@ -520,7 +547,7 @@
         padding: 8px 8px 8px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.4);
         font-family: "IBM Plex Mono", monospace; font-size: .8rem; font-weight: 600;
       }
-      .sticky-cta a { margin-left: auto; flex: none; background: var(--lime); color: #1d2803; text-decoration: none; font-family: "Archivo", sans-serif; font-weight: 800; border-radius: 999px; padding: 11px 18px; }
+      .sticky-cta a { margin-left: auto; flex: none; background: var(--lime); color: #1d2803; text-decoration: none; font-family: "Archivo", sans-serif; font-weight: 800; border-radius: 999px; padding: 13px 20px; }
       @media (max-width: 760px) { .sticky-cta { display: flex; } body { padding-bottom: 74px; } }
       .pay-btn { transition: transform .08s ease, box-shadow .08s ease, filter .12s ease; }
       .pay-btn:hover { filter: brightness(1.06); }
@@ -568,6 +595,22 @@
       @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .ticker span { padding: 0 18px; }
 
+      /* ---------- responsive polish ---------- */
+      html, body { overflow-x: clip; }
+      @media (max-width: 560px) {
+        .hero { padding-top: 38px; }
+        section.block { margin-top: 56px; }
+        .c-form, .c-side { padding: 20px 16px; }
+        .step, .use, .price-card, .wall-card { padding: 18px; }
+        .win-head { padding: 8px 10px; gap: 7px; }
+        .win-badge { display: none; }
+        .dl-zone { padding: 14px 10px 4px; }
+        .log { margin-left: 10px; margin-right: 10px; }
+        .gift-banner { margin-left: 10px; margin-right: 10px; }
+        .reveal { margin-left: 10px; margin-right: 10px; padding: 18px 14px; }
+        .win-foot { padding-left: 10px; padding-right: 10px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .hero .brandline .dot { animation: none; }
@@ -582,7 +625,7 @@
     <div class="wrap">
 
       <!-- ================= HERO ================= -->
-      <div class="hero">
+      <header class="hero">
         <span class="sticker s1">100% NO VIRUS*</span>
         <span class="sticker s2">FAILS AT 99%</span>
         <span class="sticker s3">EST. 2004</span>
@@ -596,11 +639,13 @@
           <a class="btn btn-lime" href="#create">Send one: $2.99</a>
           <button class="btn btn-ghost" id="ctaTry" type="button">Try the free download first</button>
         </div>
-      </div>
+        <p class="facts">NoVirus Gift is a $2.99 prank gift that hides a personal message inside a fake 2004 LimeWire style download. You write the message, pay once with PayPal, and send the receiver a link. They watch the fake download crawl at 3 KB/s and fail at 99%, then the message is revealed, free for them to open.</p>
+      </header>
 
       <!-- ================= TICKER ================= -->
       <div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
 
+      <main>
       <!-- ================= THE WINDOW ================= -->
       <div class="stage" id="player">
         <div class="win" id="win">
@@ -924,27 +969,36 @@
         <div class="sec-head"><h2>Fair questions</h2></div>
         <div class="faq">
           <details>
-            <summary>Is it actually a virus?</summary>
-            <p>No. No real file, nothing installs. It's a web page in a LimeWire costume: a fake download that ends with your message.</p>
+            <summary>What is NoVirus Gift?</summary>
+            <p>NoVirus Gift is a prank gift that hides your personal message inside a fake 2004 LimeWire style download. You send a link, they watch it crawl and fail at 99%, and then your message appears with a receipt showing how long they waited.</p>
           </details>
           <details>
-            <summary>Why would anyone pay $2.99 for a progress bar?</summary>
-            <p>Because a text gets a thumbs-up and dies. A file someone actually waited for, through a 99% fail and a phone-line incident, gets remembered, screen-recorded, and sent back. You're buying proof they cared, with a receipt.</p>
+            <summary>How does it work?</summary>
+            <p>You write the message, pay once with PayPal, and copy the gift link the site creates. Text the link to your receiver. When they open it, the fake download plays, fails at 99%, and finishes on retry to reveal your message. The whole gift travels inside the link itself.</p>
           </details>
           <details>
-            <summary>What does the receiver pay?</summary>
-            <p>Nothing. Opening is always free. The sender pays once: $2.99 Classic, $4.99 Prank Mode, $9.99 Big Moment.</p>
+            <summary>How much does it cost?</summary>
+            <p>Classic costs $2.99, Prank Mode costs $4.99, and Big Moment costs $9.99. It is a one-time payment by the sender through PayPal, with no subscription and no account.</p>
           </details>
           <details>
-            <summary>Do I need an account?</summary>
-            <p>No. Pay once with PayPal, get a link, text it. Like 2004, minus the actual malware.</p>
+            <summary>Is it a real virus or a real download?</summary>
+            <p>No. Nothing real downloads, nothing installs, and there is no virus. It is a web page that simulates a 2004 download for fun, and the only thing that actually arrives is your message.</p>
           </details>
           <details>
-            <summary>Does it work in my country, on my phone, in my language?</summary>
-            <p>Yes. It's just a link, any country, any phone, any browser, any language. The suffering needs no translation.</p>
+            <summary>Does the receiver pay?</summary>
+            <p>No. Opening and finishing a NoVirus Gift is always free for the receiver. Only the sender pays, once.</p>
+          </details>
+          <details>
+            <summary>How long does the download take?</summary>
+            <p>About half a minute for a Classic gift, from first click to the reveal. The download crawls, freezes at 73% when mom picks up the phone, fails at 99%, and completes on retry. Big Moment mode stretches the wait on purpose, and a free Turbo button can cut it short.</p>
+          </details>
+          <details>
+            <summary>What do I need to send one?</summary>
+            <p>You need a message to hide and a PayPal payment, nothing else. There is no account to create and no app to install, for you or for the receiver. If you can send a text with a link, you can send a NoVirus Gift.</p>
           </details>
         </div>
       </section>
+      </main>
 
       <footer>
         <span class="px">novirus.exe</span>
