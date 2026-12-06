@@ -292,6 +292,7 @@
         background: linear-gradient(180deg, var(--lime-bright), var(--lime)); color: #1d2803;
         border: 2px solid var(--lime-ink); border-radius: 10px; padding: 12px 26px; min-height: 50px;
         box-shadow: 0 4px 0 var(--lime-ink);
+        transition: transform .08s ease, box-shadow .08s ease, filter .12s ease;
       }
       .btn-dl:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lime-ink); }
       .btn-dl[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
@@ -327,7 +328,7 @@
       .virus-pop .vp-body { padding: 16px; font-size: .9rem; display: flex; gap: 13px; }
       .virus-pop .vp-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #d8232a; color: #fff; font-weight: 800; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
       .virus-pop .vp-actions { padding: 0 16px 16px; text-align: center; }
-      .virus-pop button { font: inherit; font-size: .88rem; padding: 8px 34px; min-height: 40px; background: #ece9d8; border: 2px solid #555; border-radius: 4px; cursor: pointer; font-weight: 600; }
+      .virus-pop button { font: inherit; font-size: .88rem; padding: 8px 34px; min-height: 44px; background: #ece9d8; border: 2px solid #555; border-radius: 4px; cursor: pointer; font-weight: 600; }
 
       /* reveal */
       .reveal { display: none; margin: 18px 14px 18px; border: 2px dashed var(--lime-deep); border-radius: 12px; padding: 22px; background: var(--row-alt); text-align: center; }
@@ -531,6 +532,14 @@
       .sticky-cta.hide { display: none !important; }
       @keyframes dlPulse { 0%, 100% { box-shadow: 0 4px 0 var(--lime-ink), 0 0 0 0 rgba(166,206,57,.55); } 50% { box-shadow: 0 4px 0 var(--lime-ink), 0 0 0 11px rgba(166,206,57,0); } }
       .btn-dl.attn { animation: dlPulse 1.8s ease-in-out infinite; }
+      #btnRetry { background: var(--lime); border-color: var(--lime-ink); color: #1d2803; box-shadow: 0 3px 0 var(--lime-ink); animation: dlPulse 1.8s ease-in-out infinite; }
+      .log div { animation: dropIn .25s ease both; }
+      .win.shake { animation: shakeX .45s ease both; }
+      @keyframes barPulse { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.5); } }
+      .win.live .conn .bars i { transform-origin: bottom; animation: barPulse 1.1s ease-in-out infinite; }
+      .win.live .conn .bars i:nth-child(2) { animation-delay: .18s; }
+      .win.live .conn .bars i:nth-child(3) { animation-delay: .36s; }
+      .win.live .conn .bars i:nth-child(4) { animation-delay: .54s; }
 
       /* ---------- motion ---------- */
       @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -564,7 +573,8 @@
         .hero .brandline .dot { animation: none; }
         .progress-fill { transition: none; }
         .hero, .stage, .reveal.show, .virus-pop.show, .event-banner.show, .event-banner.show.err,
-        .win.live .progress-fill, .win.live .win-badge, .ticker .track, .sticker.s1, .hero .brandline .dot, .btn-dl.attn, .pay-btn { animation: none; }
+        .win.live .progress-fill, .win.live .win-badge, .ticker .track, .sticker.s1, .hero .brandline .dot, .btn-dl.attn, .pay-btn,
+        #btnRetry, .log div, .win.shake, .win.live .conn .bars i { animation: none; }
       }
     </style>
   </head>
@@ -578,7 +588,7 @@
         <span class="sticker s3">EST. 2004</span>
         <span class="brandline"><span class="dot"></span> novirus.exe, a NoVirus Gift</span>
         <h1>Send a message the <span class="hl">2004 way.</span></h1>
-        <p class="lede">Hide your message inside a fake download. It crawls at <strong>3 KB/s</strong>, mom picks up the phone, it <strong>fails at 99%</strong>, then your message lands, with a receipt proving they waited for it. <strong>$2.99. They open it free.</strong></p>
+        <p class="lede">Hide your message inside a fake download. It crawls at <strong>3 KB/s</strong>, it <strong>fails at 99%</strong>, then your message lands, with a receipt proving they waited. <strong>$2.99. They open it free.</strong></p>
         <div class="trust-row" aria-label="How simple it is">
           <span>NO ACCOUNT</span><span>FREE FOR THEM TO OPEN</span><span>ANY PHONE &middot; ANY COUNTRY</span>
         </div>
@@ -722,7 +732,7 @@
 
               <div class="fld">
                 <label for="fMsg">The message inside the file</label>
-                <textarea id="fMsg" maxlength="500" placeholder="The thing a text could never carry. A birthday wish, the big news, the confession, the apology you've been avoiding&hellip;"></textarea>
+                <textarea id="fMsg" maxlength="500" placeholder="A birthday wish, the big news, the confession, the apology you've been avoiding&hellip;"></textarea>
                 <div class="hint">Shown once, the second the download finally finishes. Make it count.</div>
               </div>
 
@@ -764,7 +774,7 @@
 
             <div class="c-side">
               <div class="fld">
-                <span class="lbl">Delivery mode</span>
+                <span class="lbl">Pick your gift</span>
                 <div class="modes" id="modeList">
                   <button class="mode on" type="button" data-mode="classic" data-price="2.99">
                     <span class="m-main"><b>Classic Gift</b><span>The full suffering, your name on it.</span></span>
@@ -775,19 +785,19 @@
                     <span class="m-price">$4.99</span>
                   </button>
                   <button class="mode" type="button" data-mode="moment" data-price="9.99">
-                    <span class="m-main"><b>Big Moment</b><span>Proposals, big news. No skipping, the reveal plays straight through.</span></span>
+                    <span class="m-main"><b>Big Moment</b><span>Proposals, big news. The longest, cruelest wait we offer.</span></span>
                     <span class="m-price">$9.99</span>
                   </button>
                 </div>
               </div>
 
               <div class="fld" style="margin-bottom:6px">
-                <span class="lbl">Total</span>
+                <span class="lbl">Step 1: pay once</span>
                 <div id="sumRows"></div>
               </div>
 
               <a class="pay-btn" id="payBtn" href="https://www.paypal.com/ncp/payment/ZXMGWKZSTFTB4" target="_blank" rel="noopener"><span>Pay</span><span id="payAmt">$2.99</span><span>with</span><span class="pp">PayPal</span></a>
-              <div class="pay-note">One tap, one-time payment. No subscription, no account. Your link is ready below, pay, copy it, text it.</div>
+              <div class="pay-note">One-time payment. No subscription, no account. Then copy your link below and text it.</div>
               <div class="pay-warn" id="payWarn">Heads up: no message written yet, so the file opens empty. Add yours in the message box first.</div>
 
               <div class="link-box" id="linkBox">
@@ -870,7 +880,7 @@
             <div class="p-price">$9.99<small> one-time</small></div>
             <p>For the messages that change everything.</p>
             <ul>
-              <li>No skip, the reveal plays straight through</li>
+              <li>Extra-long download, maximum suspense</li>
               <li>The longest, cruelest download we offer</li>
               <li>Everything in Classic</li>
             </ul>
@@ -902,9 +912,9 @@
         <div class="uses">
           <div class="use"><div class="u-file">happy_birthday_FINAL_REAL.mp3.exe</div><h3>Funny birthday gift</h3><p>A birthday text is forgettable. A birthday file they fought a 99% fail for is a story they retell all year.</p></div>
           <div class="use"><div class="u-file">someone_who_likes_you.mp3.exe</div><h3>Crush confession</h3><p>Anonymous until the very end. If they finish the download, they earned the name, and so did you.</p></div>
-          <div class="use"><div class="u-file">im_sorry_about_last_night_FINAL_v2.mp3.exe</div><h3>The apology</h3><p>Some apologies need weight. Making them wait three minutes for yours is the weight.</p></div>
+          <div class="use"><div class="u-file">im_sorry_about_last_night_FINAL_v2.mp3.exe</div><h3>The apology</h3><p>Some apologies need weight. Making them actually wait for yours is the weight.</p></div>
           <div class="use"><div class="u-file">youre_gonna_be_a_dad_REAL_FULL.mp3.exe</div><h3>Pregnancy &amp; big news</h3><p>The biggest news of your life deserves better than a group chat bubble. Give it a progress bar.</p></div>
-          <div class="use"><div class="u-file">open_this_before_anything_else.exe</div><h3>Proposal &amp; big moments</h3><p>Big Moment mode: no skip, no scrub. The reveal plays straight through, like it matters, because it does.</p></div>
+          <div class="use"><div class="u-file">open_this_before_anything_else.exe</div><h3>Proposal &amp; big moments</h3><p>Big Moment mode: the longest wait we make. The reveal lands like it matters, because it does.</p></div>
           <div class="use"><div class="u-file">free_vbucks_WORKING_2026_NOT_A_SCAM.exe</div><h3>Just to annoy them</h3><p>Send your most patient friend the least patient experience ever designed. Friendship, stress-tested.</p></div>
         </div>
       </section>
@@ -919,7 +929,7 @@
           </details>
           <details>
             <summary>Why would anyone pay $2.99 for a progress bar?</summary>
-            <p>Because a text gets a thumbs-up and dies. A file someone waited three minutes for, through a 99% fail and a phone-line incident, gets remembered, screen-recorded, and sent back. You're buying proof they cared, with a receipt.</p>
+            <p>Because a text gets a thumbs-up and dies. A file someone actually waited for, through a 99% fail and a phone-line incident, gets remembered, screen-recorded, and sent back. You're buying proof they cared, with a receipt.</p>
           </details>
           <details>
             <summary>What does the receiver pay?</summary>
@@ -1015,7 +1025,7 @@
               var tr = document.createElement("tr");
               tr.className = i === 0 ? "main" : "decoy";
               tr.innerHTML = "<td><span class='fname'>" + esc(n) + "</span><span class='ftag gray'>PICK ONE</span></td>" +
-                "<td class='mono'>4.3 MB</td><td class='c-speed mono'>,</td><td class='c-src mono'>1 of 47</td>" +
+                "<td class='mono'>4.3 MB</td><td class='c-speed mono'>0 KB/s</td><td class='c-src mono'>1 of 47</td>" +
                 "<td><button class='btn-mini' data-pick='" + i + "' type='button' style='min-height:44px;padding:6px 13px'>Download</button></td>";
               tb.appendChild(tr);
             });
@@ -1052,7 +1062,7 @@
           tr.id = "mainRow";
           var fromTag = gift.anon ? "<span class='ftag'>SENDER HIDDEN</span>" : "";
           tr.innerHTML = "<td><span class='fname'>" + esc(gift.file) + "</span>" + fromTag + "</td>" +
-            "<td class='mono'>4.3 MB</td><td class='c-speed mono' id='rowSpeed'>,</td>" +
+            "<td class='mono'>4.3 MB</td><td class='c-speed mono' id='rowSpeed'>0 KB/s</td>" +
             "<td class='c-src mono'>1 of 47</td><td><span class='status-pill' id='rowStatus'>Ready</span></td>";
           if (old) tb.replaceChild(tr, old); else tb.insertBefore(tr, tb.firstChild);
         }
@@ -1139,6 +1149,7 @@
           if (!sim || sim.paused) return;
           sim.waited += 0.12;
           var rate = sim.turbo ? 2.6 : 0.55 + Math.random() * 0.55; /* % per tick */
+          if (gift.mode === "moment" && !sim.turbo) rate *= 0.6; /* Big Moment: the longest wait, as sold */
           sim.pct += rate;
           var dispSpeed = sim.turbo ? 28 + Math.floor(Math.random() * 14) : 2 + Math.floor(Math.random() * 6);
 
@@ -1171,6 +1182,8 @@
             sim.running = false;
             $("win").classList.remove("live");
             setStatus("Error, 1 KB left", "err");
+            $("win").classList.add("shake");
+            setTimeout(function () { $("win").classList.remove("shake"); }, 500);
             showEvent("err", "CONNECTION RESET AT 99%, 1 KB remaining.",
               "This is the worst moment in the history of the internet and it happens every single time. Hit retry. You know you will.");
             logLine("&gt; <span class='bad'>ERROR:</span> connection reset by peer. 1 KB remaining. ONE.", "bad");
