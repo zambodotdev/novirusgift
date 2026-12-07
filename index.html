@@ -171,7 +171,7 @@
       .px { font-family: "Silkscreen", "IBM Plex Mono", monospace; }
 
       /* ---------- hero ---------- */
-      .hero { text-align: center; padding: 52px 0 8px; }
+      .hero { text-align: center; padding: 40px 0 4px; }
       .hero .brandline {
         display: inline-flex; align-items: center; gap: 10px;
         font-family: "IBM Plex Mono", monospace; font-size: .82rem; font-weight: 600;
@@ -185,13 +185,13 @@
       .hero h1 {
         font-family: "Silkscreen", monospace; font-weight: 700;
         font-size: clamp(2.15rem, 7vw, 4.3rem); line-height: 1.02;
-        margin: 26px auto 14px; max-width: 15ch; letter-spacing: -.01em;
+        margin: 22px auto 12px; max-width: 15ch; letter-spacing: -.01em;
       }
       .hero h1 .hl { color: var(--lime-deep); }
       @media (prefers-color-scheme: dark) { .hero h1 .hl { color: var(--lime-bright); } }
       .hero p.lede { max-width: 56ch; margin: 0 auto; font-size: 1.13rem; color: var(--ink-soft); }
       .hero p.lede strong { color: var(--ink); }
-      .hero p.facts { max-width: 62ch; margin: 24px auto 0; font-size: .98rem; line-height: 1.6; color: var(--ink-soft); }
+      p.facts { max-width: 62ch; margin: 30px auto 0; font-size: .98rem; line-height: 1.6; color: var(--ink-soft); text-align: center; }
       .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
 
       .btn {
@@ -209,7 +209,7 @@
       .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
       /* ---------- limewire window ---------- */
-      .stage { margin-top: 40px; }
+      .stage { margin-top: 28px; }
       .win {
         background: var(--panel); border: 2px solid var(--lime-ink); border-radius: 14px;
         box-shadow: var(--shadow); overflow: hidden; position: relative;
@@ -598,10 +598,64 @@
       @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .ticker span { padding: 0 18px; }
 
+      /* ---------- conversion pass: demo first ---------- */
+      .btn-dl { animation: dlPulse 1.8s ease-in-out infinite; font-size: 1.08rem; padding: 14px 32px; }
+      @media (max-width: 560px) { .dl-actions .btn-dl { flex: 1 1 100%; } }
+      .teaser {
+        display: block; max-width: 540px; margin: 26px auto 0; text-align: left;
+        text-decoration: none; color: var(--ink);
+        background: var(--panel); border: 2px solid var(--lime-ink); border-radius: 12px;
+        padding: 12px 14px 11px; box-shadow: 0 4px 0 var(--lime-ink);
+        transition: transform .08s ease, box-shadow .08s ease;
+      }
+      .teaser:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lime-ink); }
+      @media (prefers-color-scheme: dark) { .teaser { border-color: #55663a; } }
+      .teaser-file {
+        display: block; font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px;
+      }
+      .teaser-file b { color: var(--lime-deep); }
+      @media (prefers-color-scheme: dark) { .teaser-file b { color: var(--lime-bright); } }
+      .teaser-bar {
+        display: block; position: relative; height: 28px; border: 2px solid var(--lime-ink);
+        border-radius: 6px; overflow: hidden; background: var(--field);
+        animation: teaserShake 8s linear infinite;
+      }
+      @media (prefers-color-scheme: dark) { .teaser-bar { border-color: #55663a; } }
+      .teaser-fill {
+        position: absolute; left: 0; top: 0; bottom: 0; width: 99%;
+        background:
+          repeating-linear-gradient(90deg, transparent 0 14px, rgba(20,26,4,.35) 14px 16px),
+          linear-gradient(180deg, var(--lime-bright), var(--lime) 55%, var(--lime-deep));
+        animation: teaserRun 8s linear infinite;
+      }
+      .teaser-lab {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .8rem;
+        color: var(--lime-ink); pointer-events: none;
+      }
+      @media (prefers-color-scheme: dark) { .teaser-lab { color: #141a04; } }
+      .teaser-lab.a { opacity: 0; animation: teaserLabA 8s linear infinite; }
+      .teaser-lab.b { opacity: 0; animation: teaserLabB 8s linear infinite; }
+      .teaser-lab.c { opacity: 1; color: var(--danger); letter-spacing: .06em; animation: teaserLabC 8s linear infinite; }
+      .teaser-cap { display: block; margin-top: 9px; font-size: .86rem; color: var(--ink-soft); text-align: center; }
+      .teaser-cap b { color: var(--ink); }
+      @keyframes teaserRun {
+        0% { width: 0%; } 12% { width: 14%; } 20% { width: 14%; } 34% { width: 41%; }
+        46% { width: 73%; } 58% { width: 73%; } 72% { width: 97%; } 78%, 100% { width: 99%; }
+      }
+      @keyframes teaserLabA { 0%, 44% { opacity: 1; } 52%, 100% { opacity: 0; } }
+      @keyframes teaserLabB { 0%, 52% { opacity: 0; } 60%, 78% { opacity: 1; } 84%, 100% { opacity: 0; } }
+      @keyframes teaserLabC { 0%, 80% { opacity: 0; } 86%, 96% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes teaserShake {
+        0%, 82% { transform: translateX(0); } 85% { transform: translateX(-3px); }
+        88% { transform: translateX(3px); } 91%, 100% { transform: translateX(0); }
+      }
+
       /* ---------- responsive polish ---------- */
       html, body { overflow-x: clip; }
       @media (max-width: 560px) {
-        .hero { padding-top: 38px; }
+        .hero { padding-top: 30px; }
         section.block { margin-top: 56px; }
         .c-form, .c-side { padding: 20px 16px; }
         .step, .use, .price-card, .wall-card { padding: 18px; }
@@ -619,7 +673,7 @@
         .hero .brandline .dot { animation: none; }
         .progress-fill { transition: none; }
         .hero, .stage, .reveal.show, .virus-pop.show, .event-banner.show, .event-banner.show.err,
-        .win.live .progress-fill, .win.live .win-badge, .ticker .track, .sticker.s1, .hero .brandline .dot, .btn-dl.attn, .pay-btn,
+        .win.live .progress-fill, .win.live .win-badge, .ticker .track, .sticker.s1, .hero .brandline .dot, .btn-dl, .btn-dl.attn, .pay-btn, .teaser-fill, .teaser-lab, .teaser-bar,
         #btnRetry, .log div, .win.shake, .win.live .conn .bars i { animation: none; }
       }
     </style>
@@ -639,10 +693,19 @@
           <span>NO ACCOUNT</span><span>FREE FOR THEM TO OPEN</span><span>ANY PHONE &middot; ANY COUNTRY</span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-lime" href="#create">Send one: $2.99</a>
-          <button class="btn btn-ghost" id="ctaTry" type="button">Try the free download first</button>
+          <button class="btn btn-lime btn-big" id="ctaTry" type="button">Watch it fail at 99%: free demo</button>
+          <a class="btn btn-ghost" href="#create">Send one: $2.99</a>
         </div>
-        <p class="facts">NoVirus Gift is a $2.99 fake download prank that hides a personal message inside a fake 2004 LimeWire style download. You write the message, pay once with PayPal, and send the receiver a link, which makes it an easy long distance gift: no shipping, no wrapping, just the link. They watch the download crawl at 3 KB/s and fail at 99%, then the message is revealed, free for them to open.</p>
+        <a class="teaser" href="#player" aria-label="Jump to the live free demo">
+          <span class="teaser-file">your_message_FINAL_REAL.mp3.exe <b>&middot; 1 source of 47</b></span>
+          <span class="teaser-bar">
+            <span class="teaser-fill"></span>
+            <span class="teaser-lab a">3 KB/s&hellip; any day now</span>
+            <span class="teaser-lab b">99%&hellip; so close</span>
+            <span class="teaser-lab c">CONNECTION FAILED</span>
+          </span>
+          <span class="teaser-cap">That bar <b>is</b> the gift. The real one is live below: free demo, about 30 seconds, no signup.</span>
+        </a>
       </header>
 
       <!-- ================= TICKER ================= -->
@@ -726,6 +789,8 @@
           <div class="win-foot">novirusgift.com &middot; definitely_no_virus &middot; est. 2004, rebuilt tonight</div>
         </div>
       </div>
+
+      <p class="facts">NoVirus Gift is a $2.99 fake download prank that hides a personal message inside a fake 2004 LimeWire style download. You write the message, pay once with PayPal, and send the receiver a link, which makes it an easy long distance gift: no shipping, no wrapping, just the link. They watch the download crawl at 3 KB/s and fail at 99%, then the message is revealed, free for them to open.</p>
 
       <!-- ================= HOW IT WORKS ================= -->
       <section class="block">
@@ -1047,7 +1112,17 @@
           <a href="/get-well-soon-funny-gift/">get well soon funny gift</a> &middot;
           <a href="/mothers-day-funny-gift/">funny mother's day gift</a> &middot;
           <a href="/fathers-day-gag-gift/">father's day gag gift</a> &middot;
-          <a href="/wedding-prank-gift/">wedding prank gift</a>
+          <a href="/wedding-prank-gift/">wedding prank gift</a> &middot;
+          <a href="/secret-santa-gift-under-5/">secret santa gift under $5</a> &middot;
+          <a href="/secret-santa-prank-gift/">secret santa prank gift</a> &middot;
+          <a href="/white-elephant-gift/">white elephant gift</a> &middot;
+          <a href="/funny-stocking-stuffer/">funny stocking stuffer</a> &middot;
+          <a href="/christmas-gift-for-coworker/">christmas gift for coworker</a> &middot;
+          <a href="/office-party-prank-gift/">office party prank gift</a> &middot;
+          <a href="/funny-gift-exchange-ideas/">funny gift exchange ideas</a> &middot;
+          <a href="/anniversary-prank-gift/">anniversary prank gift</a> &middot;
+          <a href="/baby-shower-funny-gift/">baby shower funny gift</a> &middot;
+          <a href="/just-because-gift/">just because gift</a>
         </nav>
         <span class="px">novirus.exe</span>
         <span>novirusgift.com &middot; checkout live via PayPal &middot; works worldwide, any phone &middot; not affiliated with LimeWire, sadly</span>
@@ -1055,7 +1130,7 @@
       </footer>
     </div>
 
-    <div class="sticky-cta"><span>Send one in 30 seconds</span><a href="#create">Send a gift: $2.99</a></div>
+    <div class="sticky-cta"><span>Free demo: watch it fail at 99%</span><a href="#player">Try it free</a></div>
 
     <script>
       (function () {
