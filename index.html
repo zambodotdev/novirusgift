@@ -172,6 +172,8 @@
 
       /* ---------- hero ---------- */
       .hero { text-align: center; padding: 40px 0 4px; }
+      .hero-hit { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+      .win-head { cursor: pointer; }
       .hero .brandline {
         display: inline-flex; align-items: center; gap: 10px;
         font-family: "IBM Plex Mono", monospace; font-size: .82rem; font-weight: 600;
@@ -686,8 +688,10 @@
         <span class="sticker s1">100% NO VIRUS*</span>
         <span class="sticker s2">FAILS AT 99%</span>
         <span class="sticker s3">EST. 2004</span>
+        <a class="hero-hit" href="#player" onclick="document.getElementById('ctaTry').click();return false;" aria-label="Start the free demo">
         <span class="brandline"><span class="dot"></span> novirus.exe, a NoVirus Gift</span>
         <h1>Send a message the <span class="hl">2004 way.</span></h1>
+        </a>
         <p class="lede">Hide your message inside a fake download. It crawls at <strong>3 KB/s</strong>, it <strong>fails at 99%</strong>, then your message lands, with a receipt proving they waited. <strong>$2.99. They open it free.</strong></p>
         <div class="trust-row" aria-label="How simple it is">
           <span>NO ACCOUNT</span><span>FREE FOR THEM TO OPEN</span><span>ANY PHONE &middot; ANY COUNTRY</span>
@@ -715,7 +719,7 @@
       <!-- ================= THE WINDOW ================= -->
       <div class="stage" id="player">
         <div class="win" id="win">
-          <div class="win-head">
+          <div class="win-head" role="button" tabindex="0" title="Jump to the download button" onclick="var b=document.getElementById('btnDownload');b.scrollIntoView({behavior:'smooth',block:'center'});b.focus({preventScroll:true});">
             <span class="win-dots"><i></i><i></i><i></i></span>
             <span class="win-title">LimeWire PRO 4.18, <b>novirus.exe</b> gift delivery</span>
             <span class="win-badge">Turbo-Charged</span>
